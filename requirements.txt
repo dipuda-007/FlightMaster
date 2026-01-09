@@ -1,0 +1,4 @@
+Flask
+amadeus
+pandas
+requests

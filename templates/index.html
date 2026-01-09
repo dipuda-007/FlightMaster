@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="FlightMaster — trip recommendations from your location, destination, and date." />
+  <title>FlightMaster </title>
+  <style>
+    :root{
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #f2f5fb;
+      --text: #0b1324;
+      --muted: rgba(11,19,36,.66);
+      --muted-2: rgba(11,19,36,.52);
+      --border: rgba(15,23,42,.10);
+      --border-2: rgba(15,23,42,.14);
+      --primary: #155eef;
+      --primary-ink: #ffffff;
+      --ring: rgba(21,94,239,.20);
+      --shadow: 0 18px 45px rgba(10,24,52,.12);
+      --shadow-soft: 0 10px 22px rgba(10,24,52,.10);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --max: 1120px;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 12% 0%, rgba(21,94,239,.10), transparent 62%),
+        radial-gradient(900px 520px at 88% 0%, rgba(11,19,36,.06), transparent 66%),
+        var(--bg);
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    .container{ width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+    /* Header */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246,248,252,.80);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+    }
+
+    .brand{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .logo{
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(21,94,239,1) 0%, rgba(21,94,239,.82) 100%);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(21,94,239,.18);
+    }
+
+    .logo span{ font-size: 12px; letter-spacing: .8px; font-weight: 900; }
+
+    .nav-links{
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a{ padding: 10px 10px; border-radius: 10px; }
+    .nav-links a:hover{ background: rgba(15,23,42,.05); color: rgba(11,19,36,.92); }
+
+    .nav-cta{ display: flex; align-items: center; gap: 10px; }
+
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-2);
+      background: rgba(255,255,255,.78);
+      color: rgba(11,19,36,.92);
+      font-weight: 650;
+      font-size: 14px;
+      box-shadow: 0 8px 18px rgba(10,24,52,.06);
+    }
+
+    .btn:hover{ background: rgba(255,255,255,.95); }
+
+    .btn-primary{
+      border-color: rgba(21,94,239,.25);
+      background: var(--primary);
+      color: var(--primary-ink);
+      box-shadow: 0 14px 30px rgba(21,94,239,.18);
+    }
+
+    .btn-primary:hover{ background: #0f54de; }
+
+    /* Hero */
+    .hero{ padding: 34px 0 18px; }
+
+    .hero-top{
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .hero-copy{
+      background: rgba(255,255,255,.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(21,94,239,.08);
+      border: 1px solid rgba(21,94,239,.18);
+      color: rgba(11,19,36,.86);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    h1{
+      margin: 14px 0 10px;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -0.6px;
+    }
+
+    .lead{
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.75;
+      max-width: 64ch;
+    }
+
+    .trust{
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .trust .t{
+      background: rgba(255,255,255,.70);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .trust .t strong{ display: block; font-size: 14px; }
+    .trust .t span{ display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted-2); line-height: 1.55; }
+
+    /* Planner */
+    .planner{
+      background: rgba(255,255,255,.80);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      padding: 18px;
+    }
+
+    .planner-head{ display: grid; gap: 6px; }
+    .planner-head h2{ margin: 0; font-size: 16px; letter-spacing: -0.2px; }
+    .planner-head p{ margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+
+    form{ margin-top: 14px; }
+
+    .formgrid{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field{ display: grid; gap: 7px; }
+    label{ font-size: 12.5px; color: rgba(11,19,36,.70); }
+
+    .control{
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-2);
+      background: #ffffff;
+      color: rgba(11,19,36,.92);
+      padding: 0 12px;
+      outline: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.70);
+    }
+
+    .control::placeholder{ color: rgba(11,19,36,.38); }
+
+    .control:focus{
+      border-color: rgba(21,94,239,.55);
+      box-shadow: 0 0 0 4px var(--ring);
+    }
+
+    .full{ grid-column: 1 / -1; }
+
+    .formbar{
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hint{ color: var(--muted-2); font-size: 12.5px; line-height: 1.5; }
+
+    .submit{
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(21,94,239,.25);
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-weight: 750;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(21,94,239,.18);
+    }
+
+    .submit:hover{ background: #0f54de; }
+
+    /* Sections */
+    .section{ padding: 18px 0 0; }
+
+    .section-head{
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .section-head h3{ margin: 0; font-size: 16px; letter-spacing: -0.2px; }
+    .section-head p{ margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+
+    .cards{ margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .full-span{ grid-column: 1 / -1; }
+    .card{
+      background: rgba(255,255,255,.78);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 10px 22px rgba(10,24,52,.06);
+    }
+
+    .card-best{
+      border-color: rgba(21,94,239,.28);
+      background: rgba(21,94,239,.06);
+    }
+
+    .badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(21,94,239,.22);
+      background: rgba(21,94,239,.08);
+      color: rgba(11,19,36,.86);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .badge + h4{ margin-top: 10px; }
+
+    .card h4{ margin: 0; font-size: 15px; letter-spacing: -0.15px; }
+    .card p{ margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    /* Comparison dashboard */
+    .dash{
+      margin-top: 10px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .dash-metrics{
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric{
+      background: rgba(255,255,255,.70);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .metric strong{ display:block; font-size: 13.5px; }
+    .metric span{ display:block; margin-top: 4px; color: var(--muted-2); font-size: 12.5px; line-height: 1.55; }
+
+    .dash-table{ display: grid; gap: 10px; }
+
+    .row{
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255,255,255,.62);
+    }
+
+    .row-title{ display: grid; gap: 4px; }
+    .row-title .k{ font-size: 12px; color: var(--muted-2); }
+    .row-title .v{ font-weight: 750; letter-spacing: -0.1px; }
+
+    .bar{
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(11,19,36,.06);
+      overflow: hidden;
+    }
+
+    .bar > span{
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    .bar-meta{ margin-top: 6px; font-size: 12px; color: var(--muted-2); display:flex; justify-content: space-between; gap: 10px; }
+
+    @media (max-width: 980px){
+      .dash-metrics{ grid-template-columns: 1fr; }
+      .row{ grid-template-columns: 1fr; }
+    }
+
+    /* Footer */
+    footer{
+      margin-top: 26px;
+      padding: 22px 0 28px;
+      border-top: 1px solid var(--border);
+      color: var(--muted-2);
+    }
+
+    .footer-grid{
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .fine{ font-size: 12.5px; line-height: 1.65; }
+
+    @media (max-width: 980px){
+      .hero-top{ grid-template-columns: 1fr; }
+      .trust{ grid-template-columns: 1fr; }
+      .cards{ grid-template-columns: 1fr; }
+      .nav-links{ display: none; }
+    }
+
+    @media (max-width: 520px){
+      .formgrid{ grid-template-columns: 1fr; }
+      .container{ width: min(var(--max), calc(100% - 28px)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav" aria-label="Primary">
+        <a class="brand" href="#top" aria-label="FlightMaster Home">
+          <span class="logo" aria-hidden="true"><span>FM</span></span>
+          <span>FlightMaster</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#planner">Planner</a>
+          <a href="#recommendations">Recommendations</a>
+          <a href="#how">How it works</a>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn" href="#planner">Plan</a>
+          <a class="btn btn-primary" href="#recommendations">View recommendations</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero" aria-label="Trip planning">
+      <div class="hero-top">
+        <section class="hero-copy" aria-label="Intro">
+          <div class="pill">Trip Planner • Location • Destination • Date</div>
+          <h1>Find a smarter plan for your next trip.</h1>
+          <p class="lead">Tell us your current location, where you want to go, and your travel date. FlightMaster will generate ranked suggestions with practical notes and a clear summary.</p>
+
+          <div class="trust" role="list" aria-label="Highlights">
+            <div class="t" role="listitem">
+              <strong>Simple inputs</strong>
+              <span>Just three fields — no noise.</span>
+            </div>
+            <div class="t" role="listitem">
+              <strong>Ranked output</strong>
+              <span>Options you can compare quickly.</span>
+            </div>
+            <div class="t" role="listitem">
+              <strong>Clear summary</strong>
+              <span>Readable recommendations and notes.</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="planner" id="planner" aria-label="Planner">
+          <div class="planner-head">
+            <h2>Planner</h2>
+            <p>Enter the essentials to generate recommendations.</p>
+          </div>
+
+          <form action="/" method="get" autocomplete="on">
+            <div class="formgrid">
+              <div class="field">
+                <label for="from">Current location</label>
+                <input class="control" id="from" name="from" type="text" placeholder="e.g., Kolkata" value="{{ from_value|default('') }}" />
+              </div>
+
+              <div class="field">
+                <label for="to">Destination</label>
+                <input class="control" id="to" name="to" type="text" placeholder="e.g., Goa" value="{{ to_value|default('') }}" />
+              </div>
+
+              <div class="field">
+                <label for="date_start">Start date</label>
+                <input class="control" id="date_start" name="date_start" type="date" value="{{ date_start_value|default('') }}" />
+              </div>
+
+              <div class="field">
+                <label for="date_end">End date</label>
+                <input class="control" id="date_end" name="date_end" type="date" value="{{ date_end_value|default('') }}" />
+              </div>
+
+              <div class="field full">
+                <label for="passengers">Passengers (adults)</label>
+                <input class="control" id="passengers" name="passengers" type="number" min="1" max="9" step="1" value="{{ passengers_value|default(1) }}" />
+              </div>
+            </div>
+
+            <div class="formbar">
+              <div class="hint">Click to fetch nearby airports and the best flight in your date range.</div>
+              <button class="submit" type="submit">Get recommendations</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+
+      <section id="recommendations" class="section" aria-label="Recommendations">
+        <div class="section-head">
+          <div>
+            <h3>Recommendations</h3>
+            <p>This area shows your collected inputs first, then ranked plans.</p>
+          </div>
+        </div>
+
+        <div class="cards" role="list">
+          {% if ground and (ground.origin or ground.destination) %}
+          <article class="card card-best full-span" role="listitem" aria-label="Ground transfer estimate">
+            <div class="badge">Ground transfer estimate</div>
+            <h4 style="margin-top:10px">Estimated transportation cost to airports</h4>
+            <p style="margin-top:10px">
+              {% if ground.origin %}
+                <strong>Origin:</strong> {{ from_value|default('') or '—' }} → {{ origin_info.iata if origin_info and origin_info.iata else 'Nearest airport' }}
+                — {{ ground.origin.distance_km }} km • ₹{{ ground.origin.estimated_cost_inr }}
+                {% if ground.destination %}<br />{% endif %}
+              {% endif %}
+              {% if ground.destination %}
+                <strong>Destination:</strong> {{ to_value|default('') or '—' }} → {{ destination_info.iata if destination_info and destination_info.iata else 'Nearest airport' }}
+                — {{ ground.destination.distance_km }} km • ₹{{ ground.destination.estimated_cost_inr }}
+              {% endif %}
+            </p>
+          </article>
+          {% endif %}
+
+          {% if has_trip %}
+          <article class="card" role="listitem" aria-label="Collected details">
+            <h4>Collected details</h4>
+            <p><strong>From:</strong> {{ from_value|default('') or '—' }}<br />
+              <strong>To:</strong> {{ to_value|default('') or '—' }}<br />
+              <strong>Date range:</strong> {{ date_start_value|default('') or '—' }} → {{ (date_end_value|default('') or date_start_value|default('')) or '—' }}<br />
+               <strong>Passengers:</strong> {{ passengers_value|default(1) }}
+               {% if ground and ground.origin %}<br />
+               <strong>To origin airport (est.):</strong> {{ ground.origin.distance_km }} km • ₹{{ ground.origin.estimated_cost_inr }}{% endif %}
+               {% if ground and ground.destination %}<br />
+               <strong>To destination airport (est.):</strong> {{ ground.destination.distance_km }} km • ₹{{ ground.destination.estimated_cost_inr }}{% endif %}
+            </p>
+
+            {% if origin_info and destination_info %}
+            <p style="margin-top:10px">
+              <strong>Route:</strong>
+              {{ origin_info.name }} ({{ origin_info.iata }}) →
+              {{ destination_info.name }} ({{ destination_info.iata }})
+            </p>
+            {% endif %}
+
+            {% if resolved and resolved.origin and resolved.destination %}
+            <p style="margin-top:10px"><strong>Resolved:</strong> {{ resolved.origin }} → {{ resolved.destination }}</p>
+            {% endif %}
+
+            {% if nearby_from and nearby_from|length > 0 %}
+            <p style="margin-top:10px"><strong>Nearby airports (from):</strong><br />
+              {% for a in nearby_from %}
+                {{ a.iataCode }} — {{ a.name }}{% if not loop.last %}<br />{% endif %}
+              {% endfor %}
+            </p>
+            {% endif %}
+
+            {% if nearby_to and nearby_to|length > 0 %}
+            <p style="margin-top:10px"><strong>Nearby airports (to):</strong><br />
+              {% for a in nearby_to %}
+                {{ a.iataCode }} — {{ a.name }}{% if not loop.last %}<br />{% endif %}
+              {% endfor %}
+            </p>
+            {% endif %}
+
+            <p style="margin-top:10px"><strong>Saved JSON:</strong> <a href="/api/last-search" style="text-decoration: underline">/api/last-search</a></p>
+          </article>
+          {% endif %}
+
+          {% if api_error %}
+          <article class="card" role="listitem" aria-label="API error">
+            <h4>API error</h4>
+            <p>{{ api_error }}</p>
+          </article>
+          {% endif %}
+
+          {% if best_flight %}
+          <article class="card card-best" role="listitem" aria-label="Best recommendation">
+            <div class="badge">Best recommendation</div>
+            <h4 style="margin-top:10px">{{ best_flight.airline }}{% if best_flight.flight_number %} {{ best_flight.flight_number }}{% endif %} • {{ best_flight.best_date }}</h4>
+            {% if origin_info and destination_info %}
+            <p style="margin-top:10px">
+              <strong>Route:</strong>
+              {{ origin_info.name }} ({{ origin_info.iata }}) →
+              {{ destination_info.name }} ({{ destination_info.iata }})
+            </p>
+            {% endif %}
+            <p>
+              <strong>Price:</strong> {{ best_flight.best_price }} INR<br />
+              <strong>Stops:</strong> {{ best_flight.stops }}<br />
+              <strong>Duration:</strong> {{ best_flight.duration or '—' }}
+            </p>
+            <p style="margin-top:10px">{{ best_flight.reason }}</p>
+          </article>
+          {% endif %}
+
+          {% if comparison and comparison.flights and comparison.flights|length > 0 %}
+          <article class="card full-span" role="listitem" aria-label="Comparison dashboard">
+            <h4>Comparison dashboard</h4>
+            <p>
+              Compare <strong>{{ comparison.count }}</strong> options across price, duration, and stops.
+              <span style="display:block; margin-top:6px; color: var(--muted-2); font-size: 12.5px">
+                Price range: {{ comparison.price.min }}–{{ comparison.price.max }} {{ comparison.currency }} (avg {{ comparison.price.avg }}).{% if comparison.duration.avg is not none %}
+                Duration avg: {{ comparison.duration.avg }} min.{% endif %}
+              </span>
+            </p>
+
+            <div class="dash">
+              <div class="dash-metrics" role="list" aria-label="Summary metrics">
+                <div class="metric" role="listitem" aria-label="Cheapest option">
+                  <strong>Cheapest</strong>
+                  <span>{{ comparison.cheapest.airline }}{% if comparison.cheapest.flight_number %} {{ comparison.cheapest.flight_number }}{% endif %} • {{ comparison.cheapest.date }} — {{ comparison.cheapest.price }} {{ comparison.currency }}</span>
+                </div>
+                <div class="metric" role="listitem" aria-label="Fastest option">
+                  <strong>Fastest</strong>
+                  <span>
+                    {% if comparison.fastest %}
+                      {{ comparison.fastest.airline }}{% if comparison.fastest.flight_number %} {{ comparison.fastest.flight_number }}{% endif %} • {{ comparison.fastest.date }} — {{ comparison.fastest.duration_min }} min
+                    {% else %}
+                      —
+                    {% endif %}
+                  </span>
+                </div>
+                <div class="metric" role="listitem" aria-label="Fewest stops option">
+                  <strong>Fewest stops</strong>
+                  <span>{{ comparison.fewest_stops.airline }}{% if comparison.fewest_stops.flight_number %} {{ comparison.fewest_stops.flight_number }}{% endif %} • {{ comparison.fewest_stops.date }} — {{ comparison.fewest_stops.stops }} stops</span>
+                </div>
+              </div>
+
+              <div class="dash-table" aria-label="Visual comparison">
+                {% for f in comparison.flights %}
+                <div class="row" aria-label="Flight comparison row">
+                  <div class="row-title">
+                    <div class="k">Flight</div>
+                    <div class="v">{{ f.airline }}{% if f.flight_number %} {{ f.flight_number }}{% endif %} • {{ f.date }}</div>
+                    <div class="k">Stops: {{ f.stops }}</div>
+                  </div>
+
+                  <div>
+                    <div class="k" style="font-size:12px; color: var(--muted-2)">Price</div>
+                    <div class="bar" aria-label="Price bar">
+                      <span style="width: {{ f.price_pct|default(0) }}%"></span>
+                    </div>
+                    <div class="bar-meta">
+                      <span>{{ f.price }} {{ comparison.currency }}</span>
+                      <span>{{ f.price_pct|default(0) }}%</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="k" style="font-size:12px; color: var(--muted-2)">Duration</div>
+                    <div class="bar" aria-label="Duration bar">
+                      <span style="width: {{ f.duration_pct|default(0) }}%"></span>
+                    </div>
+                    <div class="bar-meta">
+                      <span>{% if f.duration_min is not none %}{{ f.duration_min }} min{% else %}{{ f.duration or '—' }}{% endif %}</span>
+                      <span>{{ f.duration_pct|default(0) }}%</span>
+                    </div>
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </article>
+          {% endif %}
+
+          {% if flights and flights|length > 0 %}
+            {% for f in flights %}
+            <article class="card{% if best_flight and (f.airline == best_flight.airline) and (f.date == best_flight.best_date) and (f.price == best_flight.best_price) %} card-best{% endif %}" role="listitem" aria-label="Flight">
+              {% if best_flight and (f.airline == best_flight.airline) and (f.date == best_flight.best_date) and (f.price == best_flight.best_price) %}
+              <div class="badge">Best</div>
+              {% endif %}
+              <h4>{{ f.airline }}{% if f.flight_number %} {{ f.flight_number }}{% endif %} • {{ f.date }}</h4>
+              <p>
+                <strong>Price:</strong> {{ f.price }} {{ f.currency or 'INR' }}<br />
+                <strong>Duration:</strong> {{ f.duration }}<br />
+                <strong>Stops:</strong> {{ f.stops }}
+              </p>
+            </article>
+            {% endfor %}
+          {% elif has_trip and (from_value and to_value and date_value) and (not api_error) %}
+          <article class="card" role="listitem" aria-label="No flights">
+            <h4>No flights found</h4>
+            <p>Try a nearby airport/city name or a different date.</p>
+          </article>
+          {% else %}
+          <article class="card" role="listitem" aria-label="Recommendation 1">
+            <h4>Best overall</h4>
+            <p>A balanced plan optimized for timing and convenience.</p>
+          </article>
+          <article class="card" role="listitem" aria-label="Recommendation 2">
+            <h4>Best value</h4>
+            <p>A plan focused on practicality and cost efficiency.</p>
+          </article>
+          <article class="card" role="listitem" aria-label="Recommendation 3">
+            <h4>Comfort-first</h4>
+            <p>A plan tuned for smoother schedules and less fatigue.</p>
+          </article>
+          {% endif %}
+        </div>
+      </section>
+
+      <section id="how" class="section" aria-label="How it works">
+        <div class="section-head">
+          <div>
+            <h3>How it works</h3>
+            <p>A clean flow that maps directly to your Flask endpoints.</p>
+          </div>
+        </div>
+
+        <div class="cards" role="list">
+          <article class="card" role="listitem" aria-label="Step 1">
+            <h4>1) Input</h4>
+            <p>Collect current location, destination, and a date.</p>
+          </article>
+          <article class="card" role="listitem" aria-label="Step 2">
+            <h4>2) Rank</h4>
+            <p>Score options and pick the best few suggestions.</p>
+          </article>
+          <article class="card" role="listitem" aria-label="Step 3">
+            <h4>3) Present</h4>
+            <p>Show results in a clean card layout with notes.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="opacity:.98">
+            <span class="logo" aria-hidden="true"><span>FM</span></span>
+            <span>FlightMaster</span>
+          </div>
+          <p class="fine" style="margin:10px 0 0">Trip recommendations based on location, destination, and date.</p>
+        </div>
+        <div class="fine">
+          <div style="font-weight:800; color: rgba(11,19,36,.82)">Quick links</div>
+          <div style="margin-top:8px; display:grid; gap:6px">
+            <a href="#planner">Planner</a>
+            <a href="#recommendations">Recommendations</a>
+            <a href="#how">How it works</a>
+          </div>
+        </div>
+      </div>
+      <div class="fine" style="margin-top:14px">© 2026 FlightMaster</div>
+    </footer>
+  </main>
+</body>
+</html>

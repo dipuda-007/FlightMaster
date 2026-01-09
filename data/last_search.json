@@ -1,0 +1,428 @@
+{
+  "timestamp": 1767972909,
+  "input": {
+    "from": "kolkata",
+    "to": "thailand",
+    "date_start": "2026-01-14",
+    "date_end": "2026-01-17",
+    "passengers": 3
+  },
+  "origin": {
+    "iata": "CCU",
+    "name": "SUBHAS CHANDRA BOSE",
+    "city": "KOLKATA",
+    "source": "direct",
+    "airport_lat": 22.65473,
+    "airport_lon": 88.44667
+  },
+  "destination": {
+    "iata": "BKK",
+    "name": "SUVARNABHUMI INTL",
+    "city": "BANGKOK",
+    "source": "amadeus_nearby_coords",
+    "nearby_to": {
+      "place": "thailand",
+      "latitude": 14.8971921,
+      "longitude": 100.83273
+    },
+    "airport_lat": 13.69139,
+    "airport_lon": 100.7508
+  },
+  "ground": {
+    "origin": {
+      "distance_km": 12.47,
+      "estimated_cost_inr": 234.58
+    },
+    "destination": {
+      "distance_km": 134.37,
+      "estimated_cost_inr": 1941.18
+    }
+  },
+  "nearby": {
+    "from": [
+      {
+        "iataCode": "CCU",
+        "name": "SUBHAS CHANDRA BOSE",
+        "subType": "AIRPORT"
+      },
+      {
+        "iataCode": "CCU",
+        "name": "KOLKATA",
+        "subType": "CITY"
+      }
+    ],
+    "to": []
+  },
+  "flights": [
+    {
+      "date": "2026-01-14",
+      "price": 38034.0,
+      "currency": "INR",
+      "duration": "PT2H40M",
+      "stops": 0,
+      "airline": "W2",
+      "flight_number": "W2520"
+    },
+    {
+      "date": "2026-01-14",
+      "price": 45102.0,
+      "currency": "INR",
+      "duration": "PT2H25M",
+      "stops": 0,
+      "airline": "TG",
+      "flight_number": "TG314"
+    },
+    {
+      "date": "2026-01-14",
+      "price": 61635.0,
+      "currency": "INR",
+      "duration": "PT8H35M",
+      "stops": 1,
+      "airline": "MH",
+      "flight_number": "MH185"
+    },
+    {
+      "date": "2026-01-14",
+      "price": 61635.0,
+      "currency": "INR",
+      "duration": "PT11H45M",
+      "stops": 1,
+      "airline": "MH",
+      "flight_number": "MH185"
+    },
+    {
+      "date": "2026-01-14",
+      "price": 63654.0,
+      "currency": "INR",
+      "duration": "PT19H50M",
+      "stops": 1,
+      "airline": "AI",
+      "flight_number": "AI2410"
+    },
+    {
+      "date": "2026-01-14",
+      "price": 63654.0,
+      "currency": "INR",
+      "duration": "PT21H10M",
+      "stops": 1,
+      "airline": "AI",
+      "flight_number": "AI2482"
+    },
+    {
+      "date": "2026-01-14",
+      "price": 66324.0,
+      "currency": "INR",
+      "duration": "PT2H45M",
+      "stops": 0,
+      "airline": "SG",
+      "flight_number": "SG83"
+    },
+    {
+      "date": "2026-01-14",
+      "price": 78603.0,
+      "currency": "INR",
+      "duration": "PT8H30M",
+      "stops": 1,
+      "airline": "AI",
+      "flight_number": "AI2706"
+    },
+    {
+      "date": "2026-01-14",
+      "price": 85602.0,
+      "currency": "INR",
+      "duration": "PT9H55M",
+      "stops": 1,
+      "airline": "SG",
+      "flight_number": "SG254"
+    },
+    {
+      "date": "2026-01-14",
+      "price": 85602.0,
+      "currency": "INR",
+      "duration": "PT19H20M",
+      "stops": 1,
+      "airline": "SG",
+      "flight_number": "SG130"
+    },
+    {
+      "date": "2026-01-15",
+      "price": 25821.0,
+      "currency": "INR",
+      "duration": "PT2H30M",
+      "stops": 0,
+      "airline": "SL",
+      "flight_number": "SL243"
+    },
+    {
+      "date": "2026-01-15",
+      "price": 27825.0,
+      "currency": "INR",
+      "duration": "PT2H35M",
+      "stops": 0,
+      "airline": "VZ",
+      "flight_number": "VZ771"
+    },
+    {
+      "date": "2026-01-15",
+      "price": 38034.0,
+      "currency": "INR",
+      "duration": "PT2H40M",
+      "stops": 0,
+      "airline": "W2",
+      "flight_number": "W2520"
+    },
+    {
+      "date": "2026-01-15",
+      "price": 51717.0,
+      "currency": "INR",
+      "duration": "PT2H25M",
+      "stops": 0,
+      "airline": "TG",
+      "flight_number": "TG314"
+    },
+    {
+      "date": "2026-01-15",
+      "price": 65718.0,
+      "currency": "INR",
+      "duration": "PT8H30M",
+      "stops": 1,
+      "airline": "AI",
+      "flight_number": "AI2706"
+    },
+    {
+      "date": "2026-01-15",
+      "price": 65718.0,
+      "currency": "INR",
+      "duration": "PT9H",
+      "stops": 1,
+      "airline": "AI",
+      "flight_number": "AI2536"
+    },
+    {
+      "date": "2026-01-15",
+      "price": 66324.0,
+      "currency": "INR",
+      "duration": "PT2H45M",
+      "stops": 0,
+      "airline": "SG",
+      "flight_number": "SG83"
+    },
+    {
+      "date": "2026-01-15",
+      "price": 76539.0,
+      "currency": "INR",
+      "duration": "PT19H50M",
+      "stops": 1,
+      "airline": "AI",
+      "flight_number": "AI2410"
+    },
+    {
+      "date": "2026-01-15",
+      "price": 78114.0,
+      "currency": "INR",
+      "duration": "PT13H50M",
+      "stops": 1,
+      "airline": "AI",
+      "flight_number": "AI2410"
+    },
+    {
+      "date": "2026-01-15",
+      "price": 82356.0,
+      "currency": "INR",
+      "duration": "PT13H10M",
+      "stops": 1,
+      "airline": "8M",
+      "flight_number": "8M608"
+    },
+    {
+      "date": "2026-01-16",
+      "price": 38034.0,
+      "currency": "INR",
+      "duration": "PT2H40M",
+      "stops": 0,
+      "airline": "W2",
+      "flight_number": "W2520"
+    },
+    {
+      "date": "2026-01-16",
+      "price": 45102.0,
+      "currency": "INR",
+      "duration": "PT2H25M",
+      "stops": 0,
+      "airline": "TG",
+      "flight_number": "TG314"
+    },
+    {
+      "date": "2026-01-16",
+      "price": 49629.0,
+      "currency": "INR",
+      "duration": "PT2H45M",
+      "stops": 0,
+      "airline": "SG",
+      "flight_number": "SG83"
+    },
+    {
+      "date": "2026-01-16",
+      "price": 65718.0,
+      "currency": "INR",
+      "duration": "PT8H30M",
+      "stops": 1,
+      "airline": "AI",
+      "flight_number": "AI2706"
+    },
+    {
+      "date": "2026-01-16",
+      "price": 65718.0,
+      "currency": "INR",
+      "duration": "PT9H",
+      "stops": 1,
+      "airline": "AI",
+      "flight_number": "AI2536"
+    },
+    {
+      "date": "2026-01-16",
+      "price": 77799.0,
+      "currency": "INR",
+      "duration": "PT19H50M",
+      "stops": 1,
+      "airline": "AI",
+      "flight_number": "AI2410"
+    },
+    {
+      "date": "2026-01-16",
+      "price": 79374.0,
+      "currency": "INR",
+      "duration": "PT13H50M",
+      "stops": 1,
+      "airline": "AI",
+      "flight_number": "AI2410"
+    },
+    {
+      "date": "2026-01-16",
+      "price": 85602.0,
+      "currency": "INR",
+      "duration": "PT9H55M",
+      "stops": 1,
+      "airline": "SG",
+      "flight_number": "SG254"
+    },
+    {
+      "date": "2026-01-16",
+      "price": 85602.0,
+      "currency": "INR",
+      "duration": "PT19H20M",
+      "stops": 1,
+      "airline": "SG",
+      "flight_number": "SG130"
+    },
+    {
+      "date": "2026-01-16",
+      "price": 87516.0,
+      "currency": "INR",
+      "duration": "PT21H10M",
+      "stops": 1,
+      "airline": "AI",
+      "flight_number": "AI2482"
+    },
+    {
+      "date": "2026-01-17",
+      "price": 25821.0,
+      "currency": "INR",
+      "duration": "PT2H30M",
+      "stops": 0,
+      "airline": "SL",
+      "flight_number": "SL243"
+    },
+    {
+      "date": "2026-01-17",
+      "price": 27825.0,
+      "currency": "INR",
+      "duration": "PT2H35M",
+      "stops": 0,
+      "airline": "VZ",
+      "flight_number": "VZ771"
+    },
+    {
+      "date": "2026-01-17",
+      "price": 38034.0,
+      "currency": "INR",
+      "duration": "PT2H40M",
+      "stops": 0,
+      "airline": "W2",
+      "flight_number": "W2520"
+    },
+    {
+      "date": "2026-01-17",
+      "price": 45102.0,
+      "currency": "INR",
+      "duration": "PT2H25M",
+      "stops": 0,
+      "airline": "TG",
+      "flight_number": "TG314"
+    },
+    {
+      "date": "2026-01-17",
+      "price": 48999.0,
+      "currency": "INR",
+      "duration": "PT2H45M",
+      "stops": 0,
+      "airline": "SG",
+      "flight_number": "SG83"
+    },
+    {
+      "date": "2026-01-17",
+      "price": 58821.0,
+      "currency": "INR",
+      "duration": "PT19H50M",
+      "stops": 1,
+      "airline": "AI",
+      "flight_number": "AI2410"
+    },
+    {
+      "date": "2026-01-17",
+      "price": 58821.0,
+      "currency": "INR",
+      "duration": "PT21H10M",
+      "stops": 1,
+      "airline": "AI",
+      "flight_number": "AI2482"
+    },
+    {
+      "date": "2026-01-17",
+      "price": 71541.0,
+      "currency": "INR",
+      "duration": "PT8H35M",
+      "stops": 1,
+      "airline": "MH",
+      "flight_number": "MH185"
+    },
+    {
+      "date": "2026-01-17",
+      "price": 71541.0,
+      "currency": "INR",
+      "duration": "PT11H45M",
+      "stops": 1,
+      "airline": "MH",
+      "flight_number": "MH185"
+    },
+    {
+      "date": "2026-01-17",
+      "price": 83316.0,
+      "currency": "INR",
+      "duration": "PT9H55M",
+      "stops": 1,
+      "airline": "SG",
+      "flight_number": "SG254"
+    }
+  ],
+  "best_flight": {
+    "best_date": "2026-01-15",
+    "best_price": 25821.0,
+    "airline": "SL",
+    "flight_number": "SL243",
+    "stops": 0,
+    "duration": "PT2H30M",
+    "duration_min": 150,
+    "reason": "Lowest score based on price (25821.0 INR), duration (150 min) and stops (0)"
+  }
+}
